@@ -15,10 +15,12 @@ A pressure sensor is a device for pressure measurement of gases or liquids. The 
 * Connecting Hose OD: 2.5 mm
 * Pressure measurement range: 0-5.8 psi or 0-40 kPa
 
-The HX710B pressure sensor module has a published measurement range of 0-5.8 psi. The unit psi is an imperial measurement which stands for pounds per square inch. If the psi unit is converted to the SI unit Pascal (PA), then measurement range of the pressure sensor denotes 0-40 kPa (1 psi is equal to about 6894.76 Pascal).
+The HX710B pressure sensor module has a published measurement range of 0-5.8 psi. The unit psi is an imperial measurement that stands for pounds per square inch. If the psi unit is converted to the SI unit Pascal (PA), then the measurement range of the pressure sensor denotes 0-40 kPa (1 psi is equal to about 6894.76 Pascal).
 
-In order to play with the module you need to know how to connect it up and how to get the electrical signal from it and how to interpret that electrical signal output with a microcontroller so that you can read the result and act upon it. As you might have noticed, the pressure sensor module has 4 connection points viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection is controlled by the number of the input SCK pulses.
+In order to play with the module, you need to know how to connect it up and how to get the electrical signal from it and how to interpret that electrical signal output with a microcontroller so that you can read the result and act upon it. 
 
+As you might have noticed, the pressure sensor module has 4 connection points viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection are controlled by the number of input SCK pulses.
 
+No library specific for this pressure sensor exists but you can use the same HX711 library for weight sensors. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC values and not pressure. Hence, the HX711 Arduino [library](https://github.com/kurimawxx00/hx710B_pressure_sensor) by @kurimawxx00 was used that gives the output in pascals, mmHg, atm, and psi.
 
 [Purchase Link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)

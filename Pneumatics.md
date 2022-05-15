@@ -3,6 +3,11 @@
 * 1 x HX710B Air Pressure Sensor
 * 4 mm OD, 2 mm ID silicone air tube
 
+
+|Pneumatic Diagram|
+|-|
+|![Pneumatics diagram](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v2_continuous_blowing/images/Continuous%20Pumping.png)|
+
 ### HX710B Air Pressure Sensor 
 A pressure sensor is a device for pressure measurement of gases or liquids. The pressure is an expression of the force required to stop a fluid from expanding and is usually stated in terms of force per unit area. A pressure sensor usually acts as a transducer, it generates a signal as a function of the pressure imposed. 
 * Operating Voltage: 5V

@@ -14,9 +14,3 @@ The picture below shows the circuit connections of the electronic components. Be
 ### Arduino Nano Pinout and stepping-up the voltage
 ### Controlling DC solenoid component with Arduino
 ### Back EMF protection
-
-## Pneumatic Components
-* 1 x 12V DC Solenoid Air Pump
-* 1 x HX710B Air Pressure Sensor
-* 4 mm OD, 2 mm ID silicone air tube
-

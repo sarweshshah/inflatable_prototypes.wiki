@@ -17,6 +17,6 @@ A pressure sensor is a device for pressure measurement of gases or liquids. The 
 
 The HX710B pressure sensor module has a published measurement range of 0-5.8 psi. The unit psi is an imperial measurement which stands for pounds per square inch. If the psi unit is converted to the SI unit Pascal (PA), then measurement range of the pressure sensor denotes 0-40 kPa (1 psi is equal to about 6894.76 Pascal).
 
-In order to play with the module you need to know how to connect it up and how to get the electrical signal from it and how to interpret that electrical signal output with a microcontroller so that you can read the result and act upon it.
+In order to play with the module you need to know how to connect it up and how to get the electrical signal from it and how to interpret that electrical signal output with a microcontroller so that you can read the result and act upon it. As you might have noticed, the pressure sensor module has 4 connection points viz. VCC (+5V), GND (0V), OUT (DATA), and SCK (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Nonetheless the hardest part is figuring out the mystic communication protocol as the digital interface is not an I2C type.
 
 [Purchase Link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)

@@ -1,6 +1,6 @@
 The second section of the prototype consists of the pneumatics, which control how air flows in and out of our inflatable. The diagram below shows the basic connection and airflow in v2.0. In subsequent versions, a vacuum pump and valves are used for more control.
 
-|Pneumatic Diagram v2.0|
+|Pneumatic Diagram v3.0|
 |-|
 |![Pneumatics diagram](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/pneumatic%20connection.png)|
 

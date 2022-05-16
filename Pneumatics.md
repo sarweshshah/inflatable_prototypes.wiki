@@ -2,7 +2,7 @@ The second section of the prototype consists of the pneumatics, which control ho
 
 |Pneumatic Diagram v3.0|
 |-|
-|![Pneumatics diagram](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/pneumatic%20connection.png)|
+|![Pneumatics diagram] (https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/v3%20pneumatic%20connection.png)|
 
 ## Pneumatic Components
 * 1 x 12V DC Solenoid Air Pump

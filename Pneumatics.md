@@ -1,12 +1,13 @@
-## Pneumatic Components
-* 1 x 12V DC Solenoid Air Pump
-* 1 x HX710B Pressure Sensor
-* 4 mm OD, 2 mm ID silicone air tube
-
+The second section of the prototype consists of the pneumatics, which control how air flows in and out of our inflatable. The diagram below shows the basic connection and airflow in v2.0. In subsequent versions, we use a vacuum pump and valves for more control.
 
 |Pneumatic Diagram v2.0|
 |-|
 |![Pneumatics diagram](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/pneumatic%20connection.png)|
+
+## Pneumatic Components
+* 1 x 12V DC Solenoid Air Pump
+* 1 x HX710B Pressure Sensor
+* 4 mm OD, 2 mm ID silicone air tube
 
 ### HX710B Pressure Sensor 
 A pressure sensor is a device for the pressure measurement of gases or liquids. The pressure is an expression of the force required to stop a fluid from expanding and is usually stated in terms of force per unit area. A pressure sensor usually acts as a transducer, and it generates a signal as a function of the pressure imposed. 
@@ -24,4 +25,4 @@ As you might have noticed, the pressure sensor module has four connection points
 No library specific for this pressure sensor exists but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. Hence, the HX711 Arduino [library](https://github.com/kurimawxx00/hx710B_pressure_sensor) by @kurimawxx00 was used that gives the output in pascals, mmHg, atm, and psi.
 
 To gain in-depth knowledge about the working of HX710B, visit [this blog](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial).
-To buy it online visit this [purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)
+To buy it online, visit this [purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)

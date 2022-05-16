@@ -1,4 +1,4 @@
-The second section of the prototype consists of the pneumatics, which control how air flows in and out of our inflatable. The diagram below shows the basic connection and airflow in v2.0. In subsequent versions, we use a vacuum pump and valves for more control.
+The second section of the prototype consists of the pneumatics, which control how air flows in and out of our inflatable. The diagram below shows the basic connection and airflow in v2.0. In subsequent versions, a vacuum pump and valves are used for more control.
 
 |Pneumatic Diagram v2.0|
 |-|
@@ -8,8 +8,11 @@ The second section of the prototype consists of the pneumatics, which control ho
 * 1 x 12V DC Solenoid Air Pump
 * 1 x HX710B Pressure Sensor
 * 4 mm OD, 2 mm ID silicone air tube
+* Inflatable (using latex party balloons for testing)
 
-### HX710B Pressure Sensor 
+## DC Solenoid Air Pump
+
+## HX710B Pressure Sensor 
 A pressure sensor is a device for the pressure measurement of gases or liquids. The pressure is an expression of the force required to stop a fluid from expanding and is usually stated in terms of force per unit area. A pressure sensor usually acts as a transducer, and it generates a signal as a function of the pressure imposed. 
 * Operating Voltage: 5V
 * Max Operating Current: 1.5 mA
@@ -22,7 +25,7 @@ To play with the module, you need to know how to connect it up and how to get th
 
 As you might have noticed, the pressure sensor module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection are controlled by the number of input SCK pulses.
 
-No library specific for this pressure sensor exists but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. These ADC voltage values which range from 0.5V to 4V can be linearly mapped to the pressure range of -40 to 40 kPa. After including the voltage sensitivity factor (2^24 for 24 bit) into our equation, the formula goes as this:
+No library specific for this pressure sensor exists but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. These ADC voltage values, which range from 0.5V to 4V, can be linearly mapped to the pressure range of -40 to 40 kPa. After including the voltage sensitivity factor (2^24 for 24 bit) into our equation, the formula goes like this:
 ```
 Pressure = (200 x Voltage) + 500
 Voltage = ADCvalue * Sensitivity

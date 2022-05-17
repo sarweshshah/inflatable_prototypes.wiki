@@ -27,7 +27,7 @@ The HX710B module consists of a MPS20N0040D Pressure Transducer, signal amplifie
 ```
 P = Vr/S + b/S        // Vr, Output voltage by the pressure sensor, ranges from 0V - 6.4V
                       // S, sensitivity of the system, assumed to be 50mV/40kPa based on the datasheet
-                      // b, DC offset, assumed to be +25mV
+                      // b, DC offset, assumed to be ±25mV
 ```
 The HX710B limits the response to 5V, so the effective range is limited as such. In observation of the plot above, the working range of the pressure transducer can be approximated between -20kPa and 12 kPa. This is the expected response recordable by the ADC. The theoretical response of MPS20N0040D Pressure Transducer is shown in the plot below:
 

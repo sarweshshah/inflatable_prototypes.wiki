@@ -33,7 +33,25 @@ The HX710B limits the response to 5V, so the effective range is limited as such.
 
 ![Pressure and Vout plot](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/Transducer%20response%20curve.png)
 
+Upon calibration, the offset turns out to be 22.6mV and sensitivity is approx. 50mV/29.5kPa. So finally, the response of the MPS20N0040D transducer can be written in terms of the derived parameters relating to its physical and electrical characteristics:
+```
+P = 29.5 / 50 (Vr - 22.6)            // Vr, voltage outputted by the MPS20N0040D in mV
+                                     // P, approximate pressure in kPa
+
+Vr = 5000 / (128 * 2^24) * X         // X, average values read from the MPS20N0040D transducer
+                                     // 5000mv is the range of the module. 128x gain and 24 bit ADC conversion
+```
+If we wanted to go directly from ADC output from the MPS20N0040D breakout board to pressure, it would take the following form:
+```
+P = 
+```
 
 
-To gain in-depth knowledge about the working of HX710B, visit [this blog](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) & this [explanation for calibration of sensor](https://makersportal.com/blog/2020/6/4/mps20n0040d-pressure-sensor-calibration-with-arduino).
-To buy it online, visit this [purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)
+
+
+
+***
+References 
+- [Arduino Pressure Sensor Tutorial by Roland Pelayo](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) 
+- [Hrisko, J. (2020). MPS20N0040D Pressure Sensor Calibration with Arduino. Maker Portal](https://makersportal.com/blog/2020/6/4/mps20n0040d-pressure-sensor-calibration-with-arduino).
+- [purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)

@@ -29,7 +29,7 @@ P = Vr/S + b/S
 ```
 where the voltage outputted by the pressure sensor, Vr, ranges from 0V - 6.4V. The variable S is the sensitivity of the system, assumed to be 50mV/40kPa based on the datasheet, and b is the DC offset assumed to be +25mV. The HX710B limits the response to 5V, so the effective range is limited as such. In observation of the plot above, the working range of the pressure transducer can be approximated between -20kPa and 12 kPa. This is the expected response recordable by the ADC. The theoretical response of MPS20N0040D Pressure Transducer is shown in the plot below:
 
-![Pressure and Vout plot](https://images.squarespace-cdn.com/content/v1/59b037304c0dbfb092fbe894/1591400681412-ABL78M6UG99U95SLQ5X6/mps20N0040D_theoretical_curve.png?format=2500w)
+![Pressure and Vout plot](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/Transducer%20response%20curve.png)
 
 To gain in-depth knowledge about the working of HX710B, visit [this blog](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) & this [explanation for calibration of sensor](https://makersportal.com/blog/2020/6/4/mps20n0040d-pressure-sensor-calibration-with-arduino).
 To buy it online, visit this [purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)

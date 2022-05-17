@@ -33,5 +33,7 @@ The HX710B limits the response to 5V, so the effective range is limited as such.
 
 ![Pressure and Vout plot](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/Transducer%20response%20curve.png)
 
+
+
 To gain in-depth knowledge about the working of HX710B, visit [this blog](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) & this [explanation for calibration of sensor](https://makersportal.com/blog/2020/6/4/mps20n0040d-pressure-sensor-calibration-with-arduino).
 To buy it online, visit this [purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)

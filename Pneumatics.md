@@ -13,26 +13,23 @@ The second section of the prototype consists of the pneumatics, which control ho
 ## DC Solenoid Air Pump
 
 ## HX710B Pressure Sensor 
-A pressure sensor is a device for the pressure measurement of gases or liquids. The pressure is an expression of the force required to stop a fluid from expanding and is usually stated in terms of force per unit area. A pressure sensor usually acts as a transducer, and it generates a signal as a function of the pressure imposed. 
+The module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection are controlled by the number of input SCK pulses.
+
 * Operating Voltage: 5V
+* Output Voltage: 0-6.4V (limited to 5V)
 * Max Operating Current: 1.5 mA
 * Connecting Hose OD: 2.5 mm
-* Pressure measurement range: 0-5.8 psi or 0-40 kPa
+* Pressure measurement range: 0-5.8 psi or 0-40 kPa (1 psi = ~6894.76 Pascal)
 
-The HX710B pressure sensor module has a published measurement range of 0-5.8 psi. The unit psi is an imperial measurement that stands for pounds per square inch. If the psi unit is converted to the SI unit Pascal (PA), then the measurement range of the pressure sensor denotes 0-40 kPa (1 psi is equal to about 6894.76 Pascal).
+No library specific for this pressure sensor exists but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. This needed to be accommodated in our library but first lets understand the how the voltage output works.
 
-To play with the module, you need to know how to connect it up and how to get the electrical signal from it and how to interpret that electrical signal output with a microcontroller so that you can read the result and act upon it. 
-
-As you might have noticed, the pressure sensor module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection are controlled by the number of input SCK pulses.
-
-No library specific for this pressure sensor exists but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. These ADC voltage values, which range from 0.5V to 4V, can be linearly mapped to the pressure range of -40 to 40 kPa. After including the voltage sensitivity factor (2^24 for 24 bit) into our equation, the formula goes like this:
+The HX710B module consists of a MPS20N0040D Pressure Transducer, signal amplifier with a gain of 128 and a 24-bit analog-to-digital converter (ADC). The transducer output voltage values, which have a 50mV range, can measure pressure range of 40 kPa. Thus, when applying 5V to the sensor, we get a possible response of 0V to (128 * 50mV) 6.4V. Thus, under the assumption of linearity (common for pressure transducers), the response of the MPS20N0040D can be approximated using a slope and intercept relationship between electrical signal and measured pressure:
 ```
-Pressure = (200 x Voltage) + 500
-Voltage = ADCvalue * Sensitivity
-Pressure = = 1.430 x 10e-3 * ADCvalue + 500
+P = Vr/S + b/S
 ```
+where the voltage outputted by the pressure sensor, Vr, ranges from 0V - 6.4V. The variable S is the sensitivity of the system, assumed to be 50mV/40kPa based on the datasheet, and b is the DC offset assumed to be +25mV. The HX710B limits the response to 5V, so the effective range is limited as such. In observation of the plot above, the working range of the pressure transducer can be approximated between -20kPa and 12 kPa. This is the expected response recordable by the ADC. The theoretical response of MPS20N0040D Pressure Transducer is shown in the plot below:
 
-Hence, the HX711 Arduino [library](https://github.com/kurimawxx00/hx710B_pressure_sensor) by @kurimawxx00 was used that gives the output in pascals, mmHg, atm, and psi.
+![Pressure and Vout plot](https://images.squarespace-cdn.com/content/v1/59b037304c0dbfb092fbe894/1591400681412-ABL78M6UG99U95SLQ5X6/mps20N0040D_theoretical_curve.png?format=2500w)
 
-To gain in-depth knowledge about the working of HX710B, visit [this blog](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial).
+To gain in-depth knowledge about the working of HX710B, visit [this blog](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) & this [explanation for calibration of sensor](https://makersportal.com/blog/2020/6/4/mps20n0040d-pressure-sensor-calibration-with-arduino).
 To buy it online, visit this [purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)

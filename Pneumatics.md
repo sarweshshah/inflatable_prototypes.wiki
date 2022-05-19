@@ -21,7 +21,7 @@ The module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT**
 * Output Voltage after gain: 0-6.4V (limited to 5V)
 * Max Operating Current: 1.5 mA
 * Connecting Hose OD: 2.5 mm
-* Pressure measurement range: 5.8 psi or 40 kPa (1 psi = ~6894.76 Pascal)
+* Pressure measurement range: 5.8 psi or 40 kPa (1 psi ≈ 6894.76 Pascal)
 
 No library specific for this pressure sensor exists but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. This needed to be accommodated in our library but first lets understand the how the voltage output works.
 

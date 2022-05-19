@@ -28,7 +28,7 @@ No library specific for this pressure sensor exists but the same HX711 library f
 The HX710B module consists of a MPS20N0040D Pressure Transducer, signal amplifier with a gain of 128 and a 24-bit analog-to-digital converter (ADC). The transducer output voltage values, which have a 50mV range, can measure pressure range of 40 kPa. Thus, when applying 5V to the sensor, we get a possible response of 0V to (128 * 50mV) 6.4V. Thus, under the assumption of linearity (common for pressure transducers), the response of the MPS20N0040D can be approximated using a slope and intercept relationship between electrical signal and measured pressure:
 ```
 P = Vr/S + b/S        // Vr, Output voltage by the pressure sensor, ranges from 0V - 6.4V
-                      // S, sensitivity of the system, assumed to be 50mV/40kPa based on the datasheet
+                      // S, sensitivity of the system, assumed to be 5V/40kPa based on the datasheet
                       // b, DC offset, assumed to be ±25mV
 ```
 The HX710B limits the response to 5V, so the effective range is limited as such. In observation of the plot above, the working range of the pressure transducer can be approximated between -20kPa and 12 kPa. This is the expected response recordable by the ADC. The theoretical response of MPS20N0040D Pressure Transducer is shown in the plot below:

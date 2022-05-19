@@ -16,7 +16,9 @@ The second section of the prototype consists of the pneumatics, which control ho
 The module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection are controlled by the number of input SCK pulses.
 
 * Operating Voltage: 5V
-* Output Voltage: 0-6.4V (limited to 5V)
+* Output Voltage: 500mv
+* Gain factor: 128x
+* Output Voltage after gain: 0-6.4V (limited to 5V)
 * Max Operating Current: 1.5 mA
 * Connecting Hose OD: 2.5 mm
 * Pressure measurement range: 5.8 psi or 40 kPa (1 psi = ~6894.76 Pascal)

@@ -5,12 +5,13 @@ The second section of the prototype consists of the pneumatics, which control ho
 |![Pneumatics diagram](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/v3%20pneumatic%20connection.png)|
 
 ## Pneumatic Components
-* 1 x 12V DC Solenoid Air Pump
+* 1 x 12V DC Solenoid Air Pump (Double Nozzle)
 * 1 x HX710B Pressure Sensor
 * 4 mm OD, 2 mm ID silicone air tube
 * Inflatable (using latex party balloons for testing)
 
 ## DC Solenoid Air Pump
+The DC Solenoid pump used in our prototypes takes 12V input and d
 
 ## HX710B Pressure Sensor 
 The module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection are controlled by the number of input SCK pulses.
@@ -23,19 +24,19 @@ The module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT**
 * Connecting Hose OD: 2.5 mm
 * Pressure measurement range: 5.8 psi or 40 kPa (1 psi ≈ 6894.76 Pascal)
 
-No library specific for this pressure sensor exists but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. This needed to be accommodated in our library but first lets understand the how the voltage output works.
+No library specific to this pressure sensor exists, but the same HX711 library for weight sensors can be used. The HX711 and HX710B are both 24-bit analog-to-digital converters and provide the same pulse outputs. However, the original HX711 library gives out raw ADC (analog DC) values and not pressure. This needed to be accommodated in our library, but first, let's understand how the voltage output works.
 
-The HX710B module consists of a MPS20N0040D Pressure Transducer, signal amplifier with a gain of 128 and a 24-bit analog-to-digital converter (ADC). The transducer output voltage values, which have a 50mV range, can measure pressure range of 40 kPa. Thus, when applying 5V to the sensor, we get a possible response of 0V to (128 * 50mV) 6.4V. Thus, under the assumption of linearity (common for pressure transducers), the response of the MPS20N0040D can be approximated using a slope and intercept relationship between electrical signal and measured pressure:
+The HX710B module consists of an MPS20N0040D Pressure Transducer, a signal amplifier with a gain of 128, and a 24-bit analog-to-digital converter (ADC). The transducer output voltage values, which have a 50mV range, can measure a pressure range of 40 kPa. Thus, when applying 5V to the sensor, we get a possible response of 0V to (128 * 50mV) 6.4V. Thus, under the assumption of linearity (typical for pressure transducers), the response of the MPS20N0040D can be approximated using a slope and intercept relationship between the electrical signal and measured pressure:
 ```
 P = Vr/S + b/S        // Vr, Output voltage by the pressure sensor, ranges from 0V - 6.4V
-                      // S, sensitivity of the system, assumed to be 5V/40kPa based on the datasheet
+                      // S, the sensitivity of the system, assumed to be 5V/40kPa based on the datasheet
                       // b, DC offset, assumed to be ±25mV
 ```
-The HX710B limits the response to 5V, so the effective range is limited as such. In observation of the plot above, the working range of the pressure transducer can be approximated between -20kPa and 12 kPa. This is the expected response recordable by the ADC. The theoretical response of MPS20N0040D Pressure Transducer is shown in the plot below:
+The HX710B limits the response to 5V, so the effective range is limited. In observation of the plot above, the operating range of the pressure transducer can be approximated between -20kPa and 12 kPa. This is the expected response recordable by the ADC. The theoretical response of the MPS20N0040D Pressure Transducer is shown in the plot below:
 
 ![Pressure and Vout plot](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/Transducer%20response%20curve.png)
 
-Upon calibration, the offset turns out to be 22.6mV and sensitivity is approx. 50mV/29.5kPa. So finally, the response of the MPS20N0040D transducer can be written in terms of the derived parameters relating to its physical and electrical characteristics:
+So finally, the response of the MPS20N0040D transducer can be written in terms of the derived parameters relating to its physical and electrical characteristics:
 ```
 P = 29.5 / 50 (Vr - 22.6)            // Vr, voltage outputted by the MPS20N0040D in mV
                                      // P, approximate pressure in kPa

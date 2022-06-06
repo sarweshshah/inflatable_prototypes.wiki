@@ -48,8 +48,8 @@ If we wanted to go directly from ADC output from the MPS20N0040D breakout board 
 ```
 P = (6250 * α * Z) + c       // α = 5 / 2^24, or the resolution of our 24-bit sensor 
                              // constant value c = 1000, derived calibrating transducer at normal atmospheric pressure
+                             // P is pressure relative to normal atmospheric pressure in Pa
 ```
-The pressure sensor sends the relative pressure reading from to the normal atmospheric pressure.
 
 ## References 
 - [Arduino Pressure Sensor Tutorial by Roland Pelayo](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) 

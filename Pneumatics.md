@@ -47,7 +47,7 @@ Vr = 5 * Z / (128 * 2^24)            // Z, average values read from the MPS20N00
 If we wanted to go directly from ADC output from the MPS20N0040D breakout board to pressure, it would take the following form:
 ```
 P = (6250 * RES * Z) + c     // RES = 5 / 2^24
-                             // c = 1000, constant value derived while calibrating transducer at normal atmospheric pressure
+                             // constant value c derived while calibrating transducer at normal atmospheric pressure
 ```
 
 

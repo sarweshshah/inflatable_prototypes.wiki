@@ -11,7 +11,7 @@ The second section of the prototype consists of the pneumatics, which control ho
 * Inflatable (using latex party balloons for testing)
 
 ## DC Solenoid Air Pump
-The DC Solenoid pump used in our prototypes takes 12V input and d
+The DC Solenoid pump used in our prototypes takes 12V input and deliver a constant air supply of 600ml/min. There are two nozzles on the pump where the air enters and leaves the pump respectively. Hence, a single pump can act like a blower and a vacuum pump based on which nozzle is connect to the balloon.
 
 ## HX710B Pressure Sensor 
 The module has four connection points, viz. **VCC** (+5V), **GND** (0V), **OUT** (DATA), and **SCK** (CLOCK). There’s no programming required for the internal registers of the HX710B chip because all controls are through the pins. Input selection and output data rate selection are controlled by the number of input SCK pulses.

@@ -46,13 +46,10 @@ Vr = 5 * Z / (128 * 2^24)            // Z, average values read from the MPS20N00
 ```
 If we wanted to go directly from ADC output from the MPS20N0040D breakout board to pressure, it would take the following form:
 ```
-P = (6250 * RES * Z) + c     // RES = 5 / 2^24
-                             // constant value c derived while calibrating transducer at normal atmospheric pressure
+P = (6250 * α * Z) + c       // α = 5 / 2^24, or the resolution of our 24-bit sensor 
+                             // constant value c = 1000, derived calibrating transducer at normal atmospheric pressure
 ```
-
-
-
-
+The pressure sensor sends the relative pressure reading from to the normal atmospheric pressure.
 
 ## References 
 - [Arduino Pressure Sensor Tutorial by Roland Pelayo](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) 

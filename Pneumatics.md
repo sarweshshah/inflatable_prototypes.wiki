@@ -58,4 +58,5 @@ P = (6250 * α * Z) + c       // α = 5 / 2^24, or the resolution of our 24-bit 
 ## References 
 - [Arduino Pressure Sensor Tutorial by Roland Pelayo](https://www.teachmemicro.com/arduino-pressure-sensor-tutorial) 
 - [Hrisko, J. (2020). MPS20N0040D Pressure Sensor Calibration with Arduino, Maker Portal](https://makersportal.com/blog/2020/6/4/mps20n0040d-pressure-sensor-calibration-with-arduino).
-- [Purchase link](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)
+- [Purchase link for Pressure Sensing Module](https://robu.in/product/hx710b-air-pressure-0-40kpa-sensor-module/)
+- [Purchase link for 12V DC Solenoid Pump](https://robu.in/product/kamoer-12v-0-3a-600ml-min-diaphragm-pump-model-edlp600-12a/)

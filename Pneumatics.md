@@ -28,8 +28,8 @@ No library specific to this pressure sensor exists, but the same HX711 library f
 
 The HX710B module consists of an MPS20N0040D Pressure Transducer, a signal amplifier with a gain of 128, and a 24-bit analog-to-digital converter (ADC). The transducer output voltage values, which have a 50mV range, can measure a pressure range of 40 kPa. Thus, when applying 5V to the sensor, we get a possible response of 0V to (128 * 50mV) 6.4V. Thus, under the assumption of linearity (typical for pressure transducers), the response of the MPS20N0040D can be approximated using a slope and intercept relationship between the electrical signal and measured pressure:
 ```
-P = Vr/S + b/S        // Vr, Output voltage by the pressure sensor, ranges from 0V - 6.4V
-                      // S, the sensitivity of the system, assumed to be 5V/40kPa based on the datasheet
+P = Vr/µ + b/µ        // Vr, Output voltage by the pressure sensor, ranges from 0V - 6.4V
+                      // µ, the sensitivity of the system, assumed to be 5V/40kPa based on the datasheet
                       // b, DC offset, assumed to be ±25mV
 ```
 The HX710B limits the response to 5V, so the effective range is limited. In observation of the plot above, the operating range of the pressure transducer can be approximated between -20kPa and 12 kPa. This is the expected response recordable by the ADC. The theoretical response of the MPS20N0040D Pressure Transducer is shown in the plot below:
@@ -38,15 +38,17 @@ The HX710B limits the response to 5V, so the effective range is limited. In obse
 
 So finally, the response of the MPS20N0040D transducer can be written in terms of the derived parameters relating to its physical and electrical characteristics:
 ```
-P = 29.5 / 50 (Vr - 22.6)            // Vr, voltage outputted by the MPS20N0040D in mV
-                                     // P, approximate pressure in kPa
+Vr = 5 * Z / (128 * 2^24)            // Z, average values read from the MPS20N0040D transducer
+                                     // 5V is the range of the module. 128x gain and 24 bit ADC conversion
 
-Vr = 5000 / (128 * 2^24) * X         // X, average values read from the MPS20N0040D transducer
-                                     // 5000mv is the range of the module. 128x gain and 24 bit ADC conversion
+(P - 0)/40 = (Vr - 0) / 64 * 10      // Vr, voltage outputted by the MPS20N0040D in V
+                                     // P, approximate pressure in kPa
 ```
 If we wanted to go directly from ADC output from the MPS20N0040D breakout board to pressure, it would take the following form:
 ```
-P = 
+P = (6250 * RES * Z) + c             // RES = 5 / 2^24
+                                     // Z, average values read from the MPS20N0040D transducer
+                                     // c = 1000, constant value derived while calibrating transducer at normal atmospheric pressure
 ```
 
 

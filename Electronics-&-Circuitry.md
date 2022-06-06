@@ -19,3 +19,6 @@ The picture below shows the circuit connections of the electronic components. Be
 The air pump(s) in our setup are connected to the analog pins of the Arduino Nano using an NPN Darlington bridge transistor. This is a standard setup for any DC solenoid motor that works on a voltage higher than 5V (max pinout voltage from an Arduino). The diagram above shows the connection between the Arduino, the bridge and the solenoid pump.
 
 It should also be noted that a diode with reverse polarity has been placed between the 12V power supply and ground to prevent any back EMF current flowing into the Arduino and damaging it.
+
+### Connecting Pressure Sensor Module with Arduino
+The pressure sensor module requires 5V power supply at its VCC pin and is connected to the analog pins of the Nano. The readings are collected  in the background and pressure is calculated based on calculations indicated in the Pneumatics page of this wiki. We use the HX7108 library to perform these calculations.

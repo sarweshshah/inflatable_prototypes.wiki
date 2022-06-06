@@ -10,11 +10,12 @@ Following are the electrical components required to test these iterations. I use
 * 12V, 1-2A Power Adaptor
 * 1 x TIP122/TIP120 NPN Transistor
 * 1 x PN Diode
-* 1 * 2k2 Ohm resistor (red, red, red, gold)
+* 1 * 1k Ohm resistor (brown, black, red, gold)
 * Jumper wires
 
 The picture below shows the circuit connections of the electronic components. Below we discuss a few of the electronic components in a bit detail, especially the analog and digital pins of the Arduino Nano and the choice of transistor over a buck converter.
 
-### Arduino Nano Pinout and stepping-up the voltage
 ### Controlling DC solenoid component with Arduino
-### Back EMF protection
+The air pump(s) in our setup are connected to the analog pins of the Arduino Nano using an NPN Darlington bridge transistor. This is a standard setup for any DC solenoid motor that works on a voltage higher than 5V (max pinout voltage from an Arduino). The diagram above shows the connection between the Arduino, the bridge and the solenoid pump.
+
+It should also be noted that a diode with reverse polarity has been placed between the 12V power supply and ground to prevent any back EMF current flowing into the Arduino and damaging it.

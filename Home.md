@@ -5,7 +5,7 @@ Following are the electrical components required to test these iterations. I use
 |-|
 |![Circuit diagram](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/v3%20circuit%20diagram.png)|
 
-## Electronic Components
+### Electronic Components
 * 1 x Arduino Nano
 * 12V, 1-2A Power Adaptor
 * 1 x TIP122/TIP120 NPN Transistor
@@ -31,7 +31,7 @@ The second section of the prototype consists of the pneumatics, which control ho
 |-|
 |![Pneumatics diagram](https://github.com/sarweshshah/inflatable_prototypes/blob/main/v3_pressure_sensing/images/v3%20pneumatic%20connection.png)|
 
-## Pneumatic Components
+### Pneumatic Components
 * 1 x 12V DC Solenoid Air Pump (Double Nozzle)
 * 1 x HX710B Pressure Sensor
 * 4 mm OD, 2 mm ID silicone air tube
